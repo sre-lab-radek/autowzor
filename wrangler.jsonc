@@ -1,5 +1,11 @@
 {
   "name": "autowzor",
   "compatibility_date": "2026-06-01",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "autowzor.pl", "custom_domain": true },
+    { "pattern": "www.autowzor.pl", "custom_domain": true }
+  ]
 }
