@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Wzór – mobilna myjnia z dojazdem | Dzierżoniów, Bielawa, Pieszyce</title>
+<meta name="description" content="Mobilna myjnia samochodowa z dojazdem do klienta. Myjemy auta pod domem i pod pracą w Dzierżoniowie, Bielawie, Pieszycach i okolicach. Zamów mycie online.">
+<link rel="icon" href="logo.png">
+<style>
+:root {
+  color-scheme: light;
+  --night: #071729;
+  --ink: #0c2239;
+  --muted: #4a6074;
+  --blue: #005eb3;
+  --ice: #83e9ff;
+  --line: #d7e4ee;
+  --pale: #eef6fc;
+  --paper: #fff;
+  --radius: 22px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -.035em; }
+h2 { font-size: clamp(2.15rem, 4vw, 3.65rem); font-weight: 800; }
+h3 { font-size: 1.33rem; }
+a { color: var(--blue); text-underline-offset: .22em; }
+:focus-visible { outline: 3px solid #087bc2; outline-offset: 4px; }
+.hero :focus-visible, .pkg.top :focus-visible { outline-color: var(--ice); }
+section { padding: clamp(56px, 8vw, 104px) 0; }
+.wrap { width: min(1192px, calc(100% - 88px)); margin-inline: auto; }
+.alt { background: var(--pale); }
+.lead { max-width: 62ch; margin: .85rem 0 2rem; color: var(--muted); font-size: 1.08rem; }
+.small { color: var(--muted); font-size: .88rem; }
+.skip { position: absolute; z-index: 20; left: 16px; top: 12px; transform: translateY(-160%); background: white; padding: 10px 14px; }
+.skip:focus { transform: none; }
+
+header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: rgb(255 255 255 / 96%); }
+header .wrap { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+header img { display: block; width: auto; height: 57px; }
+nav, .ctas, .send { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+nav { gap: clamp(18px, 3vw, 36px); }
+nav a { font-size: .93rem; text-decoration: none; font-weight: 680; color: var(--ink); }
+nav a:hover { color: var(--blue); }
+.btn { display: inline-flex; cursor: pointer; justify-content: center; align-items: center; border: 1px solid transparent; border-radius: 999px; padding: 12px 21px; min-height: 49px; background: var(--blue); color: white; text-decoration: none; text-align: center; font: inherit; font-weight: 750; transition: background .2s, color .2s, transform .2s; }
+.btn[hidden] { display: none; }
+.btn:hover { background: #004b91; transform: translateY(-2px); }
+.btn.light { color: var(--blue); background: transparent; border-color: #9db9d3; }
+.btn.light:hover { background: #e7f4ff; }
+.btn.sm { min-height: 42px; padding: 8px 17px; font-size: .9rem; }
+nav .btn:hover { color: white; }
+
+.hero { background: var(--night); color: white; padding: 0; }
+.hero .wrap { display: grid; width: min(1330px, calc(100% - 88px)); grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items: center; }
+.hero-copy { position: relative; z-index: 1; padding: clamp(52px, 7vw, 106px) 28px clamp(52px, 7vw, 98px) clamp(0px, 2.5vw, 42px); }
+.eyebrow { display: flex; align-items: center; gap: 12px; color: var(--ice); font-size: .88rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow::before { content: ""; height: 2px; width: 26px; background: currentColor; flex: none; }
+.hero h1 { font-size: clamp(3rem, 5.55vw, 5.7rem); font-weight: 850; line-height: .96; letter-spacing: -.067em; margin: 22px 0; }
+.hero h1 span { color: var(--ice); display: block; }
+.hero-copy > p:not(.eyebrow) { color: #cbd9e6; max-width: 41ch; font-size: clamp(1rem, 1.35vw, 1.2rem); margin-bottom: 29px; }
+.hero .btn, .pkg.top .btn { background: var(--ice); color: var(--night); }
+.hero .btn:hover, .pkg.top .btn:hover { background: #aff2ff; }
+.hero .btn.light { background: transparent; color: white; border-color: #7792aa; }
+.hero .btn.light:hover { background: #18364f; }
+.hero-shot { align-self: stretch; position: relative; isolation: isolate; overflow: hidden; min-height: 420px; }
+.hero-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 84% center; }
+.hero-shot::after { position: absolute; content: ""; inset: 0; background: linear-gradient(90deg, var(--night), transparent 22%), linear-gradient(0deg, #071729aa, transparent 26%); }
+.hero-shot figcaption { position: absolute; z-index: 1; right: 15px; bottom: 12px; color: white; font-size: .78rem; background: #071729d9; padding: 2px 8px; border-radius: 5px; }
+.town-strip { padding: 18px 0; background: #dff4ff; border-bottom: 1px solid #cae7f5; }
+.town-strip .wrap { display: flex; align-items: center; justify-content: center; gap: 9px 22px; flex-wrap: wrap; }
+.town-strip span { font-size: .88rem; color: var(--muted); font-weight: 650; }
+.town-strip a { font-weight: 750; color: var(--ink); }
+
+.steps, .pkgs, .reviews { display: grid; gap: 18px; }
+.steps, .pkgs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.steps { margin-top: 34px; }
+.step { padding: 20px 20px 4px 0; border-top: 1px solid #b9d1e4; }
+.step p { margin-top: .55rem; color: var(--muted); max-width: 32ch; }
+.pkgs { align-items: stretch; }
+.pkg { display: flex; flex-direction: column; padding: clamp(20px, 2.8vw, 34px); border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+.pkg h3 { margin-top: 37px; }
+.pkg.top { color: white; background: var(--night); border-color: var(--night); box-shadow: 0 18px 34px #10375c26; }
+.pkg.top h3 { margin-top: 10px; }
+.tag { align-self: flex-start; background: #204760; color: #d0f7ff; font-size: .81rem; font-weight: 750; padding: 3px 10px; border-radius: 999px; }
+.price { font-size: clamp(2.35rem, 4vw, 3.5rem); font-weight: 850; line-height: 1.1; letter-spacing: -.06em; margin-top: 13px; }
+.price small { font-size: .92rem; font-weight: 650; letter-spacing: 0; }
+.time { margin-top: 6px; color: var(--muted); font-size: .92rem; }
+.pkg.top .time { color: #c3d6e8; }
+.pkg ul, .extras ul { list-style: none; padding: 0; }
+.pkg ul { margin: 23px 0; flex: 1; }
+.pkg li { position: relative; padding: 8px 0 8px 25px; border-top: 1px solid var(--line); }
+.pkg li::before { content: "✓"; position: absolute; left: 0; color: var(--blue); font-weight: 800; }
+.pkg.top li { border-color: #355069; }
+.pkg.top li::before { color: var(--ice); }
+.extras { margin-top: 26px; padding: 25px clamp(20px, 3vw, 34px); background: #f9fcff; border: 1px solid var(--line); border-radius: var(--radius); }
+.extras ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.extras li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.extras span { color: var(--blue); font-weight: 650; }
+.extras .small { margin-block: 8px; }
+
+.area, .order, .faq { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: clamp(24px, 6vw, 75px); }
+.area { align-items: center; background: #e7f5fe; padding: clamp(24px, 5vw, 55px); border-radius: var(--radius); }
+.area .lead { margin-bottom: 0; }
+.towns { display: flex; flex-wrap: wrap; gap: 10px; }
+.towns span { padding: 7px 15px; border: 1px solid #adc7dc; background: white; border-radius: 999px; font-weight: 650; }
+.towns .main { background: var(--blue); color: white; border-color: var(--blue); }
+.reviews { grid-template-columns: 1fr 1fr; }
+.review { border-radius: var(--radius); padding: 26px; background: white; }
+.stars { color: #8a5700; letter-spacing: .16em; margin-bottom: 12px; }
+.review p { font-size: 1.09rem; }
+.who { margin-top: 15px; color: var(--muted); font-size: .9rem; }
+details { border-top: 1px solid var(--line); padding: 16px 0; }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; font-weight: 750; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--blue); font-size: 1.4rem; line-height: 1.1; }
+details[open] summary::after { content: "−"; }
+details p { color: var(--muted); margin-top: 10px; }
+
+form { display: grid; gap: 16px; border: 1px solid var(--line); background: white; padding: clamp(20px, 3.2vw, 36px); border-radius: var(--radius); }
+.order-notice { padding: 14px 16px; border: 1px solid #b8d7eb; border-left: 4px solid var(--blue); border-radius: 12px; background: var(--pale); font-size: .95rem; }
+.order-notice strong { display: block; font-size: 1rem; }
+.order-notice p { margin-top: 4px; }
+.order-notice a { font-weight: 700; }
+label { display: block; margin-bottom: 5px; font-weight: 700; font-size: .92rem; }
+input, select, textarea { width: 100%; min-width: 0; min-height: 45px; font: inherit; border: 1px solid #aebfd0; color: var(--ink); background: #f8fbff; border-radius: 10px; padding: 9px 11px; }
+textarea { resize: vertical; }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.send .btn { flex: 1 1 165px; }
+.form-status { font-weight: 700; color: var(--blue); }
+.form-status:empty { display: none; }
+.call-line { margin-top: 1rem; font-weight: 700; font-size: 1.1rem; }
+.call-line a { white-space: nowrap; }
+#privacy { padding-block: 40px; }
+#privacy h2 { font-size: 1.45rem; margin-bottom: 10px; }
+#privacy p { max-width: 85ch; color: var(--muted); margin-top: 8px; font-size: .92rem; }
+footer { background: var(--night); color: #dce8f3; padding-block: 33px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+footer a { color: var(--ice); }
+
+@media (max-width: 970px) {
+  .wrap, .hero .wrap { width: calc(100% - 52px); }
+  .hero-copy { padding-left: 0; }
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 79px; }
+  .wrap { width: calc(100% - 36px); }
+  header .wrap { height: 64px; }
+  header img { height: 48px; }
+  nav .hide-m { display: none; }
+  .hero .wrap { width: 100%; grid-template-columns: 1fr; }
+  .hero-copy { padding: 39px 18px 24px; }
+  .hero h1 { font-size: clamp(2.9rem, 9.5vw, 4.3rem); margin-block: 17px; }
+  .hero-copy > p:not(.eyebrow) { margin-bottom: 19px; }
+  .hero-shot { min-height: 0; aspect-ratio: 1.65; }
+  .hero-shot::after { background: linear-gradient(180deg, var(--night), transparent 23%), linear-gradient(0deg, #07172999, transparent 27%); }
+  .town-strip .wrap { justify-content: flex-start; gap: 3px 13px; }
+  .town-strip span { flex-basis: 100%; }
+  .steps, .pkgs, .reviews, .area, .order, .faq { grid-template-columns: 1fr; }
+  .step { padding: 15px 0 4px; position: relative; }
+  .step p { max-width: 48ch; }
+  .pkg h3 { margin-top: 2px; }
+  .extras ul { grid-template-columns: 1fr; }
+  .faq .lead, .order .lead { margin-bottom: 0; }
+}
+@media (max-width: 440px) {
+  .row2 { grid-template-columns: 1fr; }
+  .ctas { gap: 8px; }
+  .ctas .btn { padding-inline: 13px; font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header>
+  <div class="wrap">
+    <a href="#"><img src="logo.png" alt="Auto Wzór – mobilna myjnia z dojazdem" width="400" height="254"></a>
+    <nav aria-label="Menu główne">
+      <a href="#pakiety" class="hide-m">Pakiety</a>
+      <a href="#obszar" class="hide-m">Obszar</a>
+      <a href="#faq" class="hide-m">FAQ</a>
+      <a href="#zamow" class="btn sm">Zamów mycie</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tresc">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Mobilna myjnia z dojazdem</p>
+      <h1 id="hero-title">Czyste auto. <span>Pod Twoim adresem.</span></h1>
+      <p>Myjemy samochód pod Twoim domem albo pod pracą. Ty w tym czasie robisz swoje.</p>
+      <div class="ctas">
+        <a href="#zamow" class="btn">Zamów mycie</a>
+        <a href="#pakiety" class="btn light">Zobacz pakiety</a>
+      </div>
+    </div>
+    <figure class="hero-shot">
+      <img src="hero.webp" width="1440" height="960" fetchpriority="high" alt="Pistolet parowy z niebieskim uchwytem kieruje parę na maskę granatowego BMW M5 E39">
+      <figcaption>Mycie parowe · wizualizacja</figcaption>
+    </figure>
+  </div>
+</section>
+<div class="town-strip">
+  <div class="wrap">
+    <span>Myjemy z dojazdem</span>
+    <a href="#obszar">Dzierżoniów</a>
+    <a href="#obszar">Bielawa</a>
+    <a href="#obszar">Pieszyce i okolice</a>
+  </div>
+</div>
+
+<!-- JAK TO DZIAŁA -->
+<section id="jak">
+  <div class="wrap">
+    <h2>Jak to działa?</h2>
+    <div class="steps">
+      <div class="step"><h3>Zamawiasz</h3><p>Wybierasz pakiet i termin w formularzu albo piszesz do nas. Potwierdzamy szybko.</p></div>
+      <div class="step"><h3>Przyjeżdżamy</h3><p>Pod Twój dom, firmę albo parking. Mamy własny sprzęt i środki.</p></div>
+      <div class="step"><h3>Odbierasz czyste auto</h3><p>Płacisz po usłudze – gotówką, BLIK-iem lub przelewem.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Pakiety -->
+<section class="alt" id="pakiety">
+  <div class="wrap">
+    <h2>Pakiety i ceny</h2>
+    <p class="lead">Ceny dla aut osobowych. SUV, van i bus – według wyceny.</p>
+    <div class="pkgs">
+      <div class="pkg">
+        <h3>Mycie zewnętrzne</h3>
+        <div class="price"><small>od</small> 70 zł</div>
+        <div class="time">ok. 45 min</div>
+        <ul>
+          <li>Mycie karoserii</li>
+          <li>Mycie felg i opon</li>
+          <li>Szyby z zewnątrz</li>
+          <li>Osuszanie mikrofibrą</li>
+        </ul>
+        <a href="#zamow" class="btn light" aria-label="Wybieram mycie zewnętrzne" data-pkg="Mycie zewnętrzne">Wybieram</a>
+      </div>
+      <div class="pkg top">
+        <span class="tag">Najczęściej wybierany</span>
+        <h3>Standard</h3>
+        <div class="price"><small>od</small> 150 zł</div>
+        <div class="time">ok. 1,5 h</div>
+        <ul>
+          <li>Wszystko z pakietu zewnętrznego</li>
+          <li>Odkurzanie wnętrza i bagażnika</li>
+          <li>Czyszczenie kokpitu i plastików</li>
+          <li>Szyby od środka</li>
+          <li>Dywaniki</li>
+        </ul>
+        <a href="#zamow" class="btn" aria-label="Wybieram pakiet Standard" data-pkg="Standard">Wybieram</a>
+      </div>
+      <div class="pkg">
+        <h3>Premium</h3>
+        <div class="price"><small>od</small> 250 zł</div>
+        <div class="time">ok. 2,5 h</div>
+        <ul>
+          <li>Wszystko z pakietu Standard</li>
+          <li>Wosk na lakier</li>
+          <li>Dokładne czyszczenie bagażnika</li>
+          <li>Pielęgnacja plastików i uszczelek</li>
+          <li>Dressing opon</li>
+          <li>Odświeżenie zapachu</li>
+        </ul>
+        <a href="#zamow" class="btn light" aria-label="Wybieram pakiet Premium" data-pkg="Premium">Wybieram</a>
+      </div>
+    </div>
+    <div class="extras">
+      <h3>Dodatki – wycena indywidualna</h3>
+      <p class="small" style="margin-bottom:10px">Cena zależy od wielkości auta i stopnia zabrudzenia – podamy ją po krótkim opisie lub zdjęciu.</p>
+      <ul>
+        <li>Pranie tapicerki materiałowej <span>wycena</span></li>
+        <li>Czyszczenie skóry + impregnacja <span>wycena</span></li>
+        <li>Mycie silnika <span>wycena</span></li>
+        <li>Usuwanie sierści <span>wycena</span></li>
+      </ul>
+      <p style="margin-top:14px"><b>Sprzedajesz auto?</b> Przygotujemy je kompleksowo do sprzedaży – mycie, wnętrze i tapicerka w jednym terminie. <a href="#zamow">Zapytaj o wycenę</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OBSZAR -->
+<section id="obszar">
+  <div class="wrap area">
+    <div>
+      <h2>Gdzie dojeżdżamy?</h2>
+      <p class="lead">Dzierżoniów i okolice bez dopłaty. Dalsze miejscowości – zapytaj, na pewno się dogadamy.</p>
+    </div>
+    <div class="towns">
+      <span class="main">Dzierżoniów</span>
+      <span>Bielawa</span>
+      <span>Pieszyce</span>
+      <span>Piława Górna</span>
+      <span>Niemcza</span>
+      <span>Oleszna</span>
+      <span>i okolice</span>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIE -->
+<section class="alt">
+  <div class="wrap">
+    <h2>Co mówią klienci</h2>
+    <p class="lead">Opinie z czasów naszej myjni ręcznej w Dzierżoniowie.</p>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>„Najlepsza myjnia w okolicy, rzetelność, jakość, obsługa 👌👌👍”</p>
+        <div class="who">Grzegorz F. · Facebook</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>„Z czystym sumieniem mogę polecić tą myjnię 🙂 Z moim autkiem nie było łatwo, ale chłopaki stanęli na wysokości zadania i teraz wygląda jak nowe 😊”</p>
+        <div class="who">Anna S. · Facebook</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq">
+    <div>
+      <h2>Najczęstsze pytania</h2>
+    </div>
+    <div>
+    <details><summary>Czy muszę zapewnić wodę albo prąd?</summary><p>Nie. Przyjeżdżamy z własnym sprzętem i środkami.</p></details>
+    <details><summary>Czy mogę zamówić mycie pod pracą?</summary><p>Tak – wystarczy, że auto stoi w miejscu, gdzie możemy do niego podejść. Zostawiasz nam klucz albo myjemy tylko z zewnątrz.</p></details>
+    <details><summary>Ile trwa usługa?</summary><p>Od ok. 45 minut (mycie zewnętrzne) do ok. 2,5 godziny (Premium); pranie tapicerki dodatkowo. Dokładny czas podajemy przy potwierdzeniu.</p></details>
+    <details><summary>Czy myjecie zimą i w deszczu?</summary><p>Przy mrozie i ulewie przekładamy termin na najbliższy dogodny – dbamy o lakier i efekt.</p></details>
+    <details><summary>Jak mogę zapłacić?</summary><p>Gotówką, BLIK-iem albo przelewem, po wykonaniu usługi.</p></details>
+    <details><summary>Czy obsługujecie firmy i floty?</summary><p>Tak. Dla firm mamy stałe terminy i rabaty przy kilku autach – napisz po ofertę: <a href="mailto:radoslawdrzymala@gmail.com">radoslawdrzymala@gmail.com</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ZAMÓWIENIE -->
+<section class="alt" id="zamow">
+  <div class="wrap order">
+    <div class="contact-box">
+      <h2 id="order-title">Zamów mycie</h2>
+      <p class="lead">Wybierz pakiet i podaj preferowany termin.</p>
+      <p class="call-line">Wolisz napisać sam? <a href="mailto:radoslawdrzymala@gmail.com">radoslawdrzymala@gmail.com</a></p>
+    </div>
+    <form id="orderForm" aria-labelledby="order-title" aria-describedby="order-device" onsubmit="return false">
+      <div class="order-notice">
+        <strong id="order-device">Wypełnij formularz i kliknij „Wyślij e-mailem”.</strong>
+        <p>Otworzy się Twoja poczta z gotową wiadomością – wystarczy ją wysłać. Możesz też <a href="https://www.facebook.com/autowzor" target="_blank" rel="noopener">napisać do nas na Facebooku</a>.</p>
+      </div>
+      <div>
+        <label for="pkg">Pakiet</label>
+        <select id="pkg" required>
+          <option>Mycie zewnętrzne</option>
+          <option selected>Standard</option>
+          <option>Premium</option>
+          <option>Przygotowanie auta do sprzedaży</option>
+          <option>Pranie tapicerki</option>
+          <option>Nie wiem – doradźcie</option>
+        </select>
+      </div>
+      <div class="row2">
+        <div><label for="car">Auto (marka, model)</label><input id="car" placeholder="np. Skoda Octavia" required></div>
+        <div><label for="size">Typ auta</label>
+          <select id="size"><option>Osobowe</option><option>SUV / kombi</option><option>Van / bus</option></select></div>
+      </div>
+      <div><label for="addr">Adres, pod który mamy przyjechać</label><input id="addr" placeholder="ulica, miejscowość" required></div>
+      <div class="row2">
+        <div><label for="date">Preferowany dzień</label><input id="date" type="date" required></div>
+        <div><label for="hour">Pora dnia</label>
+          <select id="hour"><option>Rano (8–12)</option><option>Popołudnie (12–16)</option><option>Wieczór (16–19)</option><option>Obojętnie</option></select></div>
+      </div>
+      <div><label for="name">Imię</label><input id="name" required></div>
+      <div><label for="note">Uwagi (opcjonalnie)</label><textarea id="note" rows="3" placeholder="np. sierść psa, plamy na fotelu, auto stoi na parkingu firmy"></textarea></div>
+      <div class="send">
+        <button class="btn" type="button" onclick="send('mail')">Wyślij e-mailem</button>
+        <button class="btn light phone-only" type="button" onclick="send('sms')">Wyślij SMS-em</button>
+        <button class="btn light phone-only" type="button" onclick="send('wa')">Wyślij przez WhatsApp</button>
+      </div>
+      <p id="form-status" class="small form-status" role="status"></p>
+      <p class="small"><a href="#privacy">Polityka prywatności</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- Prywatność -->
+<section id="privacy">
+  <div class="wrap">
+    <h2>Polityka prywatności</h2>
+    <p>Administratorem danych przesłanych w wiadomości jest Auto Wzór – Radosław Drzymała, e-mail: <a href="mailto:radoslawdrzymala@gmail.com">radoslawdrzymala@gmail.com</a>. Dane (imię, adres, telefon, informacje o aucie) wykorzystujemy wyłącznie do realizacji zamówionej usługi i kontaktu w jej sprawie.</p>
+    <p>Strona nie zapisuje danych z formularza i nie używa plików cookies śledzących. Masz prawo dostępu do swoich danych, ich poprawienia i usunięcia – napisz do nas na powyższy adres e-mail.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">Auto Wzór</b> – mobilna myjnia z dojazdem<br>Dzierżoniów i okolice</div>
+    <div><a href="mailto:radoslawdrzymala@gmail.com">radoslawdrzymala@gmail.com</a><br><a href="https://www.facebook.com/autowzor" target="_blank" rel="noopener">facebook.com/autowzor</a></div>
+    <div>© <span id="yr"></span> Auto Wzór</div>
+  </div>
+</footer>
+
+<script>
+  // ===== USTAW SWÓJ NUMER (bez spacji, z 48 na początku) =====
+  const PHONE = ""; // np. "48123456789" – po wpisaniu wrócą przyciski SMS i WhatsApp
+  const EMAIL = "radoslawdrzymala@gmail.com";
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const phoneReady = /^48\d{9}$/.test(PHONE);
+  const formStatus = document.getElementById('form-status');
+  if (!phoneReady) document.querySelectorAll('.phone-only').forEach(b => b.hidden = true);
+
+  // przycisk "Wybieram" ustawia pakiet w formularzu
+  document.querySelectorAll('[data-pkg]').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('pkg').value = b.dataset.pkg;
+  }));
+
+  // najwcześniejsza data = jutro
+  const t = new Date(); t.setDate(t.getDate() + 1);
+  const month = String(t.getMonth() + 1).padStart(2, '0');
+  const day = String(t.getDate()).padStart(2, '0');
+  document.getElementById('date').min = `${t.getFullYear()}-${month}-${day}`;
+
+  function send(channel){
+    const f = document.getElementById('orderForm');
+    if (!f.reportValidity()) return;
+    const v = id => document.getElementById(id).value.trim();
+    const msg =
+`Dzień dobry, chcę zamówić mycie (autowzor.pl):
+Pakiet: ${v('pkg')}
+Auto: ${v('car')} (${v('size')})
+Adres: ${v('addr')}
+Termin: ${v('date')}, ${v('hour')}
+Imię: ${v('name')}${v('note') ? '\nUwagi: ' + v('note') : ''}`;
+    const text = encodeURIComponent(msg);
+    if(channel === 'mail'){
+      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Zamówienie mycia – ' + v('pkg')) + '&body=' + text;
+      formStatus.textContent = 'Otwieramy Twoją pocztę… Jeśli nic się nie stało, napisz na ' + EMAIL;
+    } else if(channel === 'wa'){
+      window.open('https://wa.me/' + PHONE + '?text=' + text, '_blank', 'noopener');
+    } else {
+      const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
+      window.location.href = 'sms:+' + PHONE + sep + 'body=' + text;
+    }
+  }
+</script>
+</body>
+</html>
